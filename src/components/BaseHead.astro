@@ -35,9 +35,7 @@ const websiteSchema = {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-<!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8011635154814608"
-     crossorigin="anonymous"></script>
+<!-- Google AdSense (管理者表示中は後続のGTMスクリプト側で判定し非管理者のみロード) -->
 
 <!-- Google Tag Manager (管理者除外対応) -->
 <script is:inline>
@@ -65,13 +63,15 @@ const websiteSchema = {
   } catch (e) {}
 
   if (isAdmin) {
+    w.__teluis_admin = true;
+    d.documentElement.dataset.teluisAdmin = 'true';
     w[l] = w[l] || [];
-    console.info('[Admin Mode] GTMの読み込みをスキップしました (自アクセス除外中)');
+    console.info('[Admin Mode] GTM・AdSenseの読み込みをスキップしました (管理者モード)');
     function showAdminBadge() {
       if (d.getElementById('admin-badge')) return;
       var b = d.createElement('div');
       b.id = 'admin-badge';
-      b.innerHTML = '🛡️ 計測停止中';
+      b.innerHTML = '🛡️ 計測・広告停止中';
       b.title = '管理者除外中。タップで解除できます';
       b.style.cssText = 'position:fixed;top:10px;left:10px;z-index:999999;background:rgba(220,38,38,0.92);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:9999px;box-shadow:0 2px 8px rgba(0,0,0,0.25);pointer-events:auto;cursor:pointer;user-select:none;backdrop-filter:blur(4px);letter-spacing:0.02em;';
       b.onclick = function() {
@@ -97,6 +97,10 @@ const websiteSchema = {
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+
+  var ads=d.createElement(s);ads.async=true;
+  ads.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8011635154814608';
+  ads.crossOrigin='anonymous';d.head.appendChild(ads);
 })(window,document,'script','dataLayer','GTM-PM45PKZC');
 </script>
 <!-- End Google Tag Manager -->
